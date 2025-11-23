@@ -12,14 +12,14 @@ tasks:
       - docker compose down
 
   restart:
-    desc: Restart the litellm service
+    desc: "Restart services (default: all)"
     cmds:
-      - docker compose restart litellm
+      - docker compose restart {{.CLI_ARGS}}
 
   logs:
-    desc: View logs for litellm service
+    desc: "View logs (default: all)"
     cmds:
-      - docker compose logs -f litellm
+      - docker compose logs -f {{.CLI_ARGS}}
 
   prune:
     desc: Clean up unused docker resources

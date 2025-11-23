@@ -69,9 +69,6 @@ services:
     depends_on:
       - litellm
     restart: always
-  
-volumes:  
-  prometheus_data:
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
@@ -95,16 +92,6 @@ volumes:
       - db
     restart: always
 
-  portal:
-    build: ./portal
-    ports:
-      - "3001:5000"
-    environment:
-      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-1234}
-      - LITELLM_API_BASE=http://litellm:4000
-    depends_on:
-      - litellm
-    restart: always
   
 volumes:  
   prometheus_data:  
