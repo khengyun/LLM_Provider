@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  deps:
+    desc: Install Python dependencies for scripts
+    cmds:
+      - pip install -r scripts/requirements.txt
+  
+  env:
+    desc: Create .env file from example if it doesn't exist
+    cmds:
+      - cp -n .env.example .env || echo ".env already exists"

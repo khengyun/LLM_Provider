@@ -1,0 +1,27 @@
+version: '3'
+
+tasks:
+  up:
+    desc: Start all services in detached mode
+    cmds:
+      - docker compose up -d
+
+  down:
+    desc: Stop and remove containers, networks
+    cmds:
+      - docker compose down
+
+  restart:
+    desc: Restart the litellm service
+    cmds:
+      - docker compose restart litellm
+
+  logs:
+    desc: View logs for litellm service
+    cmds:
+      - docker compose logs -f litellm
+
+  prune:
+    desc: Clean up unused docker resources
+    cmds:
+      - docker system prune -f

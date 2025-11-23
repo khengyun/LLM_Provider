@@ -1,0 +1,38 @@
+version: '3'
+
+includes:
+  docker:
+    taskfile: ./tasks/docker.yml
+    aliases: [d]
+  test:
+    taskfile: ./tasks/test.yml
+    aliases: [t]
+  setup:
+    taskfile: ./tasks/setup.yml
+    aliases: [s]
+
+tasks:
+  default:
+    cmds:
+      - task: docker:up
+
+  # Shortcuts for common commands
+  up:
+    desc: Alias for docker:up
+    cmds:
+      - task: docker:up
+
+  down:
+    desc: Alias for docker:down
+    cmds:
+      - task: docker:down
+
+  restart:
+    desc: Alias for docker:restart
+    cmds:
+      - task: docker:restart
+
+  logs:
+    desc: Alias for docker:logs
+    cmds:
+      - task: docker:logs

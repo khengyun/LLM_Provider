@@ -1,0 +1,267 @@
+model_list:
+  # ===================================================================
+  # OpenAI Models - Organized by Use Case
+  # ===================================================================
+  
+  # --- Latest & Best Models (GPT-5 Series) ---
+  - model_name: gpt-5
+    litellm_params:
+      model: openai/gpt-5
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-5-mini
+    litellm_params:
+      model: openai/gpt-5-mini
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-5-nano
+    litellm_params:
+      model: openai/gpt-5-nano
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-5-pro
+    litellm_params:
+      model: openai/gpt-5-pro
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- GPT-4.1 Series (Latest GPT-4 Generation) ---
+  - model_name: gpt-4.1
+    litellm_params:
+      model: openai/gpt-4.1
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4.1-mini
+    litellm_params:
+      model: openai/gpt-4.1-mini
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4.1-nano
+    litellm_params:
+      model: openai/gpt-4.1-nano
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- GPT-4o Series (Optimized) ---
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Reasoning Models (o-series) ---
+  - model_name: o1
+    litellm_params:
+      model: openai/o1
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o1-mini
+    litellm_params:
+      model: openai/o1-mini
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o1-pro
+    litellm_params:
+      model: openai/o1-pro
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o3
+    litellm_params:
+      model: openai/o3
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o3-mini
+    litellm_params:
+      model: openai/o3-mini
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o3-pro
+    litellm_params:
+      model: openai/o3-pro
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o4-mini
+    litellm_params:
+      model: openai/o4-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Deep Research Models ---
+  - model_name: o3-deep-research
+    litellm_params:
+      model: openai/o3-deep-research
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: o4-mini-deep-research
+    litellm_params:
+      model: openai/o4-mini-deep-research
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Legacy GPT-4 Models ---
+  - model_name: gpt-4
+    litellm_params:
+      model: openai/gpt-4
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4-turbo
+    litellm_params:
+      model: openai/gpt-4-turbo
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- GPT-3.5 Models (Cost-effective) ---
+  - model_name: gpt-3.5-turbo
+    litellm_params:
+      model: openai/gpt-3.5-turbo
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Specialized Models ---
+  
+  # Code Generation
+  - model_name: gpt-5-codex
+    litellm_params:
+      model: openai/gpt-5-codex
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: codex-mini-latest
+    litellm_params:
+      model: openai/codex-mini-latest
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Search-enabled Models
+  - model_name: gpt-5-search-api
+    litellm_params:
+      model: openai/gpt-5-search-api
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-search-preview
+    litellm_params:
+      model: openai/gpt-4o-search-preview
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-mini-search-preview
+    litellm_params:
+      model: openai/gpt-4o-mini-search-preview
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Audio Models
+  - model_name: gpt-4o-audio-preview
+    litellm_params:
+      model: openai/gpt-4o-audio-preview
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-mini-audio-preview
+    litellm_params:
+      model: openai/gpt-4o-mini-audio-preview
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-audio
+    litellm_params:
+      model: openai/gpt-audio
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-audio-mini
+    litellm_params:
+      model: openai/gpt-audio-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Realtime Models
+  - model_name: gpt-realtime
+    litellm_params:
+      model: openai/gpt-realtime
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-realtime-mini
+    litellm_params:
+      model: openai/gpt-realtime-mini
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-realtime-preview
+    litellm_params:
+      model: openai/gpt-4o-realtime-preview
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-mini-realtime-preview
+    litellm_params:
+      model: openai/gpt-4o-mini-realtime-preview
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Computer Use
+  - model_name: computer-use-preview
+    litellm_params:
+      model: openai/computer-use-preview
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Embedding Models ---
+  - model_name: text-embedding-3-small
+    litellm_params:
+      model: openai/text-embedding-3-small
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: text-embedding-3-large
+    litellm_params:
+      model: openai/text-embedding-3-large
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: text-embedding-ada-002
+    litellm_params:
+      model: openai/text-embedding-ada-002
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Image Generation Models ---
+  - model_name: gpt-image-1
+    litellm_params:
+      model: openai/gpt-image-1
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-image-1-mini
+    litellm_params:
+      model: openai/gpt-image-1-mini
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: dall-e-3
+    litellm_params:
+      model: openai/dall-e-3
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: dall-e-2
+    litellm_params:
+      model: openai/dall-e-2
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Speech/Transcription Models ---
+  - model_name: whisper-1
+    litellm_params:
+      model: openai/whisper-1
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: tts-1
+    litellm_params:
+      model: openai/tts-1
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: tts-1-hd
+    litellm_params:
+      model: openai/tts-1-hd
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-transcribe
+    litellm_params:
+      model: openai/gpt-4o-transcribe
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-mini-transcribe
+    litellm_params:
+      model: openai/gpt-4o-mini-transcribe
+      api_key: os.environ/OPENAI_API_KEY
+      
+  - model_name: gpt-4o-mini-tts
+    litellm_params:
+      model: openai/gpt-4o-mini-tts
+      api_key: os.environ/OPENAI_API_KEY
+
+  # --- Moderation Model (Free) ---
+  - model_name: omni-moderation-latest
+    litellm_params:
+      model: openai/omni-moderation-latest
+      api_key: os.environ/OPENAI_API_KEY

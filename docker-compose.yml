@@ -1,0 +1,115 @@
+services:  
+  litellm:  
+    image: ghcr.io/berriai/litellm:main-stable  
+    ports:  
+      - "4000:4000"  
+    volumes:
+      - ./config/litellm/models:/app/models
+      - ./config/litellm/config.yaml:/app/config.yaml 
+    environment:  
+        DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}"  
+        STORE_MODEL_IN_DB: "True"  
+    env_file:  
+      - .env  
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--detailed_debug"]
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts:  
+      - "host.docker.internal:host-gateway"  # Allow connection to host's Ollama  
+  
+  db:  
+    image: postgres  
+    restart: always  
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    environment:  
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:  
+      test: ["CMD-SHELL", "pg_isready -d ${POSTGRES_DB} -U ${POSTGRES_USER}"]  
+      interval: 1s  
+      timeout: 5s  
+      retries: 10  
+    
+  prometheus:  
+    image: prom/prometheus  
+    volumes:  
+      - prometheus_data:/prometheus  
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml  
+    ports:  
+      - "9090:9090"  
+    command:  
+      - '--config.file=/etc/prometheus/prometheus.yml'  
+      - '--storage.tsdb.path=/prometheus'  
+      - '--storage.tsdb.retention.time=15d'  
+    restart: always
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+    restart: always
+
+  portal:
+    build: ./portal
+    ports:
+      - "3001:5000"
+    environment:
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-1234}
+      - LITELLM_API_BASE=http://litellm:4000
+    depends_on:
+      - litellm
+    restart: always
+  
+volumes:  
+  prometheus_data:
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    ports:
+      - "8081:8080" # Changed to 8081 to avoid conflict with host port 8080
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    restart: always
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter
+    environment:
+      DATA_SOURCE_NAME: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?sslmode=disable"
+    ports:
+      - "9187:9187"
+    depends_on:
+      - db
+    restart: always
+
+  portal:
+    build: ./portal
+    ports:
+      - "3001:5000"
+    environment:
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-1234}
+      - LITELLM_API_BASE=http://litellm:4000
+    depends_on:
+      - litellm
+    restart: always
+  
+volumes:  
+  prometheus_data:  
+    driver: local
+  grafana_data:
+    driver: local
+  db_data:
+    driver: local

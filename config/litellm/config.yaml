@@ -1,0 +1,45 @@
+# LiteLLM Proxy Configuration
+# This configuration enables database-backed model management
+
+include:
+  - models/ollama.yaml
+  - models/gemini.yaml
+  - models/openai.yaml
+
+litellm_settings:
+  # Enable verbose logging for debugging
+  set_verbose: True
+  
+  # Drop unsupported parameters
+  drop_params: True
+  
+  # Number of retries for failed requests
+  num_retries: 3
+  
+  # Request timeout in seconds
+  request_timeout: 600
+  
+  # Enable Prometheus metrics (already configured in docker-compose)
+  callbacks: ["prometheus"]
+  
+  # Fallback configuration (optional)
+  # fallbacks: 
+  #   - {"gpt-4o": ["gpt-4o-mini"]}
+
+general_settings:
+  # Master key for admin operations
+  master_key: os.environ/LITELLM_MASTER_KEY
+  
+  # Database URL for storing virtual keys, spend tracking, etc.
+  database_url: os.environ/DATABASE_URL
+  
+  # Store model configuration in database
+  store_model_in_db: True
+  
+  # Database connection settings
+  database_connection_pool_limit: 100
+  database_connection_timeout: 60
+  
+  # Optional: Enable alerting
+  # alerting: ["slack"]
+  # SLACK_WEBHOOK_URL needs to be set in .env

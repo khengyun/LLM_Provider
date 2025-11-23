@@ -1,0 +1,36 @@
+model_list:
+  # Ollama Models (Local)
+  - model_name: tinyllama
+    litellm_params:
+      model: ollama/tinyllama
+      api_base: http://host.docker.internal:11434  # Ollama default port
+      
+  - model_name: embeddinggemma
+    litellm_params:
+      model: ollama/embeddinggemma
+      api_base: http://host.docker.internal:11434
+      
+  - model_name: qwen3-embedding
+    litellm_params:
+      model: ollama/dengcao/Qwen3-Embedding-0.6B:Q8_0
+      api_base: http://host.docker.internal:11434
+      
+  - model_name: gpt-oss-20b
+    litellm_params:
+      model: ollama/gpt-oss:20b
+      api_base: http://host.docker.internal:11434
+      
+  - model_name: devstral
+    litellm_params:
+      model: ollama/devstral
+      api_base: http://host.docker.internal:11434
+      
+  - model_name: jan-nano
+    litellm_params:
+      model: ollama/mannix/jan-nano
+      api_base: http://host.docker.internal:11434
+      
+  - model_name: gemma3-1b
+    litellm_params:
+      model: ollama/gemma3:1b
+      api_base: http://host.docker.internal:11434

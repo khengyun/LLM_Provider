@@ -1,0 +1,8 @@
+version: '3'
+
+tasks:
+  models:
+    desc: Run the model testing script
+    cmds:
+      - chmod +x scripts/test_all_models.sh
+      - ./scripts/test_all_models.sh
